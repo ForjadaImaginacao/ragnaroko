@@ -234,6 +234,9 @@ h1 {
 .ar small{opacity:.8}
 .ar>div:last-child{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 #lg{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:2px solid #ffcf3f99;background:#000a;color:#ffcf3f;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:6;padding:0}
+#fsBtn{position:absolute;right:56px;bottom:10px;width:40px;height:40px;border-radius:50%;border:2px solid #ffcf3f99;background:#000a;color:#ffcf3f;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:6;padding:0}
+#fsBtn:hover,#lg:hover{background:#ffcf3f22}
+#fsBtn svg{pointer-events:none}
 #lm{position:absolute;right:10px;bottom:58px;background:#1d1328;border:2px solid #4a2e6b;border-radius:12px;padding:6px;display:none;flex-direction:column;gap:4px;z-index:7}
 #lm.o{display:flex}
 #lm button{background:transparent;color:#f4e9ff;border:0;border-radius:8px;padding:6px 14px;font:inherit;text-align:left;cursor:pointer}
@@ -293,6 +296,10 @@ body.rm *{animation:none!important;transition:none!important}
   <div id="ov"></div>
   <div id="rot">Roda o telemóvel para a horizontal</div>
   <button id="fb" type="button">Avaliar jogo</button>
+  <button id="fsBtn" type="button" aria-label="Ecrã cheio" title="Ecrã cheio">
+    <svg id="fsIconExpand" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    <svg id="fsIconExit" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M16 3v3a2 2 0 0 0 2 2h3"/><path d="M8 21v-3a2 2 0 0 0-2-2H3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+  </button>
   <button id="lg" aria-label="Language" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg></button>
   <div id="lm">
     <button data-l="pt">Português</button>
@@ -388,6 +395,8 @@ const I18N = {
     adoptGallery: 'Produtos físicos',
     adoptSoon: 'Galeria em breve — fotos a caminho.',
     about: 'Sobre',
+    fullscreen: 'Ecrã cheio',
+    fullscreenExit: 'Sair do ecrã cheio',
     aboutBody: '<p>A <b>Forja da Imaginação</b> é um projecto criativo dedicado à fantasia, à ilustração e à criação de mundos. Através de desenhos, cenários, dioramas, jogos e outras criações, procura transformar ideias e histórias em experiências que despertem a imaginação.</p><p>Entre os nossos projectos encontra-se o <b>Reino de Lúmina</b>, um universo de fantasia criado para explorar histórias, personagens e lugares através das ilustrações e dos jogos.</p><p>Visita o nosso Instagram:</p>',
     tutObj: 'Objetivo',
     tutPlay: 'Como jogar',
@@ -469,6 +478,8 @@ const I18N = {
     adoptGallery: 'Physical products',
     adoptSoon: 'Gallery coming soon — photos on the way.',
     about: 'About',
+    fullscreen: 'Fullscreen',
+    fullscreenExit: 'Exit fullscreen',
     aboutBody: '<p><b>Forja da Imaginação</b> is a creative project dedicated to fantasy, illustration and world-building. Through drawings, settings, dioramas, games and other creations, it turns ideas and stories into experiences that spark the imagination.</p><p>Among our projects is the <b>Kingdom of Lúmina</b>, a fantasy universe made to explore stories, characters and places through illustration and games.</p><p>Visit us on Instagram:</p>',
     tutObj: 'Goal',
     tutPlay: 'How to play',
@@ -550,6 +561,8 @@ const I18N = {
     adoptGallery: 'Produits physiques',
     adoptSoon: 'Galerie bientôt — photos en route.',
     about: 'À propos',
+    fullscreen: 'Plein écran',
+    fullscreenExit: 'Quitter le plein écran',
     aboutBody: '<p>La <b>Forja da Imaginação</b> est un projet créatif dédié à la fantaisie, à l\'illustration et à la création de mondes. À travers dessins, décors, dioramas, jeux et autres créations, elle transforme idées et histoires en expériences qui éveillent l\'imagination.</p><p>Parmi nos projets se trouve le <b>Royaume de Lúmina</b>, un univers de fantaisie créé pour explorer histoires, personnages et lieux à travers l\'illustration et les jeux.</p><p>Retrouve-nous sur Instagram :</p>',
     tutObj: 'Objectif',
     tutPlay: 'Comment jouer',
@@ -631,6 +644,8 @@ const I18N = {
     adoptGallery: 'Productos físicos',
     adoptSoon: 'Galería pronto — fotos en camino.',
     about: 'Acerca de',
+    fullscreen: 'Pantalla completa',
+    fullscreenExit: 'Salir de pantalla completa',
     aboutBody: '<p>La <b>Forja da Imaginação</b> es un proyecto creativo dedicado a la fantasía, la ilustración y la creación de mundos. A través de dibujos, escenarios, dioramas, juegos y otras creaciones, transforma ideas e historias en experiencias que despiertan la imaginación.</p><p>Entre nuestros proyectos está el <b>Reino de Lúmina</b>, un universo de fantasía creado para explorar historias, personajes y lugares a través de ilustraciones y juegos.</p><p>Visítanos en Instagram:</p>',
     tutObj: 'Objetivo',
     tutPlay: 'Cómo jugar',
@@ -702,6 +717,7 @@ function setLang(l){
   if(typeof FB!=='undefined' && FB) FB.textContent=T('feedback');
   if(typeof FM_TITLE!=='undefined' && FM_TITLE) FM_TITLE.textContent=T('feedback');
   if(typeof ABOUT_BTN!=='undefined' && ABOUT_BTN) ABOUT_BTN.textContent=T('about');
+  if(typeof updateFsIcon==='function') updateFsIcon();
   LM.classList.remove('o');
   if(typeof S==='undefined') return;
   if(S==='title' && typeof titleUI==='function') titleUI();
@@ -815,6 +831,42 @@ document.addEventListener('keydown', function(e){
     e.preventDefault(); e.stopPropagation(); closeAbout();
   }
 }, true);
+
+const FS_BTN = document.getElementById('fsBtn');
+const FS_ICON_EXPAND = document.getElementById('fsIconExpand');
+const FS_ICON_EXIT = document.getElementById('fsIconExit');
+function isFullscreen(){
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function updateFsIcon(){
+  const on = isFullscreen();
+  if(FS_ICON_EXPAND) FS_ICON_EXPAND.style.display = on ? 'none' : 'block';
+  if(FS_ICON_EXIT) FS_ICON_EXIT.style.display = on ? 'block' : 'none';
+  if(FS_BTN){
+    FS_BTN.title = T(on ? 'fullscreenExit' : 'fullscreen');
+    FS_BTN.setAttribute('aria-label', T(on ? 'fullscreenExit' : 'fullscreen'));
+  }
+}
+function toggleFullscreen(){
+  try{
+    if(isFullscreen()){
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if(exit) exit.call(document);
+    } else {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if(req) req.call(el);
+      else if(typeof sfxUI==='function') try{sfxUI();}catch(e){}
+    }
+  }catch(err){ console.warn('fullscreen', err); }
+  if(typeof sfxUI==='function') try{sfxUI();}catch(e){}
+  setTimeout(updateFsIcon, 100);
+}
+window.toggleFullscreen = toggleFullscreen;
+if(FS_BTN) FS_BTN.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); toggleFullscreen(); });
+document.addEventListener('fullscreenchange', updateFsIcon);
+document.addEventListener('webkitfullscreenchange', updateFsIcon);
+updateFsIcon();
 
 LG.addEventListener('click',()=>LM.classList.toggle('o'));
 LM.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
