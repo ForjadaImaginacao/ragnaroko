@@ -176,7 +176,7 @@ h1 {
   line-height: 1.4;
 }
 #rot {
-  display: none;
+  display: none !important; /* já não bloqueia portrait — o jogo funciona na vertical */
   position: absolute;
   inset: 0;
   z-index: 5;
@@ -189,8 +189,25 @@ h1 {
   font-weight: 700;
   padding: 16px;
 }
+/* Portrait mobile: usar toda a largura e centrar o stage */
 @media (orientation: portrait) and (pointer: coarse) {
-  #rot { display: flex; }
+  #w {
+    width: 100% !important;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100dvh;
+  }
+  #stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 56px);
+    object-fit: contain;
+  }
 }
 .logo {
   width: clamp(90px, 22vw, 140px);
@@ -418,7 +435,7 @@ const I18N = {
     off: 'Desligado', on: 'Ligado',
     normal: 'Normal', large: 'Grande', xlarge: 'Muito grande',
     easy: 'Fácil', medium: 'Normal', hard: 'Difícil',
-    rotate: 'Roda o telemóvel para a horizontal',
+    rotate: 'Funciona na vertical ou horizontal',
     slowmo: 'Câmara lenta',
     points: 'pontos',
     sk_dash: 'Impulso', sk_shield: 'Escudo Rúnico', sk_glide: 'Paraquedas',
@@ -499,7 +516,7 @@ const I18N = {
     off: 'Off', on: 'On',
     normal: 'Normal', large: 'Large', xlarge: 'Extra large',
     easy: 'Easy', medium: 'Normal', hard: 'Hard',
-    rotate: 'Rotate your phone to landscape',
+    rotate: 'Works in portrait or landscape',
     slowmo: 'Slow motion',
     points: 'points',
     sk_dash: 'Dash', sk_shield: 'Rune Shield', sk_glide: 'Parachute',
@@ -580,7 +597,7 @@ const I18N = {
     off: 'Désactivé', on: 'Activé',
     normal: 'Normal', large: 'Grand', xlarge: 'Très grand',
     easy: 'Facile', medium: 'Normal', hard: 'Difficile',
-    rotate: 'Tourne le téléphone en mode paysage',
+    rotate: 'Fonctionne en portrait ou paysage',
     slowmo: 'Ralenti',
     points: 'points',
     sk_dash: 'Élan', sk_shield: 'Bouclier runique', sk_glide: 'Parachute',
@@ -661,7 +678,7 @@ const I18N = {
     off: 'Apagado', on: 'Activado',
     normal: 'Normal', large: 'Grande', xlarge: 'Muy grande',
     easy: 'Fácil', medium: 'Normal', hard: 'Difícil',
-    rotate: 'Gira el móvil a horizontal',
+    rotate: 'Funciona en vertical u horizontal',
     slowmo: 'Cámara lenta',
     points: 'puntos',
     sk_dash: 'Impulso', sk_shield: 'Escudo rúnico', sk_glide: 'Paracaídas',
